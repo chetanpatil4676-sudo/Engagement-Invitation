@@ -125,32 +125,28 @@
     }
 
     .couple {
-      font-family: 'Cinzel Decorative', Georgia, serif;
-      font-size: clamp(1.75rem, 5vw, 2.55rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.15rem, 6vw, 3rem);
       font-weight: 700;
       color: var(--maroon-deep);
-      line-height: 1.25;
-      margin: 6px 0 14px;
+      line-height: 1.15;
+      margin: 8px 0 16px;
+    }
+
+    .couple span.partner-name {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .couple span.amp {
       display: block;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: 1.65rem;
+      font-weight: 600;
       color: var(--gold);
-      margin: 2px 0;
-    }
-
-    .couple span.groom-name {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.1rem, 5.8vw, 2.95rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--maroon-deep);
-      line-height: 1.15;
+      margin: 4px 0;
     }
 
     .message {
@@ -269,9 +265,9 @@
 
     <p class="families fade-up delay-2">Patil & Ajagekar Families</p>
     <h1 class="couple fade-up delay-2">
-      Aparna
+      <span class="partner-name">APARNA</span>
       <span class="amp">&</span>
-      <span class="groom-name">CHETAN</span>
+      <span class="partner-name">CHETAN</span>
     </h1>
 
     <p class="message fade-up delay-3">
@@ -281,88 +277,4 @@
     <section class="details-box fade-up delay-4" aria-label="Event Details">
       <div class="detail-row">
         <div class="detail-label">Date & Time</div>
-        <div class="detail-value">Saturday, 05 December 2026 • 12:00 Noon</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-label">Venue</div>
-        <div class="detail-value">Swargiya Anandrao Dindorle Sanskrutik Bhavan</div>
-        <a
-          class="venue-link"
-          href="https://www.google.com/maps/place/Swargiya+Anandrao+Dindorle+Sanskrutik+Bhavan/@16.6688996,74.2002822,825m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bc0550059d14a3d:0xdc2daca8b2808787!8m2!3d16.6688996!4d74.2028571!16s%2Fg%2F11n3j2fc2z?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open in Google Maps →
-        </a>
-      </div>
-    </section>
-
-    <div class="actions fade-up delay-5">
-      <a
-        class="btn btn-primary"
-        href="https://wa.me/?text=%E0%A5%A5%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%BE%E0%A4%AF%20%E0%A4%A8%E0%A4%AE%E0%A4%83%20%E0%A5%A5%0AYou%20are%20warmly%20invited%20to%20the%20engagement%20ceremony%20of%20Aparna%20%26%20CHETAN%20on%20Saturday%2C%2005%20December%202026%20at%2012%3A00%20Noon%20at%20Swargiya%20Anandrao%20Dindorle%20Sanskrutik%20Bhavan%2C%20Kolhapur."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Share on WhatsApp
-      </a>
-      <button id="musicBtn" class="btn btn-secondary" type="button" aria-pressed="false">
-        ♪ Play Soft Chime
-      </button>
-    </div>
-  </main>
-
-  <script>
-    const musicBtn = document.getElementById('musicBtn');
-    let audioCtx = null;
-    let timerId = null;
-    let isPlaying = false;
-
-    const notes = [261.63, 329.63, 392.0, 523.25]; // C4, E4, G4, C5
-    let step = 0;
-
-    function playSoftNote(freq) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.25);
-    }
-
-    musicBtn.addEventListener('click', async () => {
-      if (!isPlaying) {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
-        isPlaying = true;
-        musicBtn.classList.add('active');
-        musicBtn.setAttribute('aria-pressed', 'true');
-        musicBtn.textContent = '❚❚ Pause Chime';
-
-        playSoftNote(notes[step % notes.length]);
-        step++;
-        timerId = setInterval(() => {
-          playSoftNote(notes[step % notes.length]);
-          step++;
-        }, 1800);
-      } else {
-        isPlaying = false;
-        clearInterval(timerId);
-        musicBtn.classList.remove('active');
-        musicBtn.setAttribute('aria-pressed', 'false');
-        musicBtn.textContent = '♪ Play Soft Chime';
-      }
-    });
-  </script>
-</body>
-</html>
+        <div class
