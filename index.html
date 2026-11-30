@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engagement Invitation — Aparna &amp; Chetan</title>
+  <title>Engagement Invitation — Aparna & Chetan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -256,10 +256,10 @@
     <div class="divider fade-up delay-1">✦</div>
     <p class="subtitle fade-up delay-1">Engagement Ceremony</p>
 
-    <p class="families fade-up delay-2">Patil &amp; Ajagekar Families</p>
+    <p class="families fade-up delay-2">Patil & Ajagekar Families</p>
     <h1 class="couple fade-up delay-2">
       Aparna
-      <span class="amp">&amp;</span>
+      <span class="amp">&</span>
       Chetan
     </h1>
 
@@ -269,89 +269,8 @@
 
     <section class="details-box fade-up delay-4" aria-label="Event Details">
       <div class="detail-row">
-        <div class="detail-label">Date &amp; Time</div>
-        <div class="detail-value">Saturday, 05 December 2026 &bull; 12:00 Noon</div>
+        <div class="detail-label">Date & Time</div>
+        <div class="detail-value">Saturday, 05 December 2026 • 12:00 Noon</div>
       </div>
       <div class="detail-row">
-        <div class="detail-label">Venue</div>
-        <div class="detail-value">Swargiya Anandrao Dindorle Sanskrutik Bhavan</div>
-        <a
-          class="venue-link"
-          href="https://www.google.com/maps/place/Swargiya+Anandrao+Dindorle+Sanskrutik+Bhavan/@16.6688996,74.2002822,825m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bc0550059d14a3d:0xdc2daca8b2808787!8m2!3d16.6688996!4d74.2028571!16s%2Fg%2F11n3j2fc2z?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open in Google Maps &rarr;
-        </a>
-      </div>
-    </section>
-
-    <div class="actions fade-up delay-5">
-      <a
-        class="btn btn-primary"
-        href="https://wa.me/?text=%E0%A5%A5%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%BE%E0%A4%AF%20%E0%A4%A8%E0%A4%AE%E0%A4%83%20%E0%A5%A5%0AYou%20are%20warmly%20invited%20to%20the%20engagement%20ceremony%20of%20Aparna%20%26%20Chetan%20on%20Sunday%2C%2015%20November%202026%20at%2012%3A00%20Noon%20at%20Khatri%20Lawns%2C%20Kolhapur."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Share on WhatsApp
-      </a>
-      <button id="musicBtn" class="btn btn-secondary" type="button" aria-pressed="false">
-        ♪ Play Soft Chime
-      </button>
-    </div>
-  </main>
-
-  <script>
-    const musicBtn = document.getElementById('musicBtn');
-    let audioCtx = null;
-    let timerId = null;
-    let isPlaying = false;
-
-    const notes = [261.63, 329.63, 392.0, 523.25]; // C4, E4, G4, C5
-    let step = 0;
-
-    function playSoftNote(freq) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.25);
-    }
-
-    musicBtn.addEventListener('click', async () => {
-      if (!isPlaying) {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
-        isPlaying = true;
-        musicBtn.classList.add('active');
-        musicBtn.setAttribute('aria-pressed', 'true');
-        musicBtn.textContent = '❚❚ Pause Chime';
-
-        playSoftNote(notes[step % notes.length]);
-        step++;
-        timerId = setInterval(() => {
-          playSoftNote(notes[step % notes.length]);
-          step++;
-        }, 1800);
-      } else {
-        isPlaying = false;
-        clearInterval(timerId);
-        musicBtn.classList.remove('active');
-        musicBtn.setAttribute('aria-pressed', 'false');
-        musicBtn.textContent = '♪ Play Soft Chime';
-      }
-    });
-  </script>
-</body>
-</html>
+        <div class="detail-label">
